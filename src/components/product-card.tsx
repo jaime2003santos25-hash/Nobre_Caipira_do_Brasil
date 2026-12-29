@@ -90,7 +90,11 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
         </p>
 
         <div className="product-bottom">
-          <span className="price">{formatPrice(product.price)}</span>
+          <span className="price">
+            {product.price === null
+              ? "Consulte o preço"
+              : formatPrice(product.price)}
+          </span>
 
           <button
             className="add-link"

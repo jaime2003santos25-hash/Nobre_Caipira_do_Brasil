@@ -5,7 +5,8 @@ export type Product = {
   slug: string;
   name: string;
   category: string;
-  price: number;
+  // Preço em reais; null quando ainda não foi confirmado (card mostra "Consulte o preço").
+  price: number | null;
   weight: string | null;
   stock: number | null;
   image: string | null;
@@ -24,6 +25,28 @@ export function isAvailable(product: Product): boolean {
 }
 
 export const products: Product[] = [
+  {
+    "id": 31,
+    "slug": "bala-caipira-pingo-de-mel-250g",
+    "name": "Bala Caipira Pingo de Mel 250g",
+    "category": "Doces e geleias",
+    "price": null,
+    "weight": "250g",
+    "stock": null,
+    "image": "/images/bala-caipira-3.jpg",
+    "imageAlt": "Pacote de bala caipira pingo de mel de 250 g com rótulo kraft"
+  },
+  {
+    "id": 32,
+    "slug": "oleo-de-coco-babacu-organico-1l",
+    "name": "Óleo de Coco Babaçu Orgânico 1L",
+    "category": "Óleos",
+    "price": 50,
+    "weight": "1L",
+    "stock": null,
+    "image": "/images/oleo-coco-babacu-1.webp",
+    "imageAlt": "Frasco de óleo de coco babaçu orgânico de 1 litro ao lado de cocos babaçu"
+  },
   {
     "id": 1,
     "slug": "amendoa-de-licuri-c-sal-100g",

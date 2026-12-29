@@ -69,6 +69,7 @@ export function countItems(cart: CartItem[]): number {
 export function cartSubtotal(cart: CartItem[]): number {
   return cart.reduce((total, item) => {
     const product = products.find((entry) => entry.id === item.id);
-    return product ? total + product.price * item.quantity : total;
+    // Item sem preço confirmado não entra no total; o valor é confirmado no WhatsApp.
+    return product?.price ? total + product.price * item.quantity : total;
   }, 0);
 }

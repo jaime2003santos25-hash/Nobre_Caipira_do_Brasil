@@ -27,6 +27,9 @@ export function buildCheckoutMessage(
       }
 
       const weight = product.weight ? ` (${product.weight})` : "";
+      if (product.price === null) {
+        return `${item.quantity}x ${product.name}${weight} — preço a confirmar`;
+      }
       return `${item.quantity}x ${product.name}${weight} — ${formatPrice(product.price)} cada = ${formatPrice(product.price * item.quantity)}`;
     })
     .join("\n");

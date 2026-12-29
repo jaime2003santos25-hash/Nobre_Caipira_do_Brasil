@@ -61,10 +61,15 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
     });
 
     if (sort === "menor-preco") {
-      return [...result].sort((a, b) => a.price - b.price);
+      // Sem preço confirmado vai para o fim nas duas ordenações.
+      return [...result].sort(
+        (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
+      );
     }
     if (sort === "maior-preco") {
-      return [...result].sort((a, b) => b.price - a.price);
+      return [...result].sort(
+        (a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity),
+      );
     }
     if (sort === "nome") {
       return [...result].sort((a, b) =>

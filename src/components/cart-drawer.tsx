@@ -221,8 +221,9 @@ export function CartDrawer({
                       {product.weight ? ` (${product.weight})` : ""}
                     </h3>
                     <span className="cart-item-price">
-                      {formatPrice(product.price)} cada ·{" "}
-                      {formatPrice(product.price * item.quantity)}
+                      {product.price === null
+                        ? "Preço a confirmar no WhatsApp"
+                        : `${formatPrice(product.price)} cada · ${formatPrice(product.price * item.quantity)}`}
                     </span>
 
                     <div className="quantity-control">
