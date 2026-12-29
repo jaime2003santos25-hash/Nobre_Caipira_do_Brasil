@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nobre Caipira do Brasil
 
-## Getting Started
+Landing page e loja real, em desenvolvimento por [Jayme Santos](https://github.com/jaime2003santos25-hash), para apresentar produtos artesanais e sabores do interior do Brasil — como bala caipira, óleo de coco babaçu e rapadura artesanal — e permitir montar o pedido pelo carrinho, sem depender só de redes sociais.
 
-First, run the development server:
+## O problema
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Uma loja pequena precisa de uma vitrine profissional na web: produtos bem apresentados, com foto e descrição, e um caminho simples para o cliente montar o pedido e chamar no WhatsApp.
+
+## Funcionalidades
+
+- Catálogo de produtos com imagens e categorias
+- Carrinho de compras com quantidades, em painel lateral
+- Finalização do pedido pelo WhatsApp, com mensagem montada a partir do carrinho
+- Busca de endereço por CEP no fechamento do pedido
+- Seções de apresentação da marca, benefícios e história
+- Layout responsivo
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- ESLint
+
+## Estrutura
+
+```text
+src/
+├── app/         # página principal e layout
+├── components/  # cabeçalho, hero, catálogo, carrinho, rodapé etc.
+├── data/        # produtos e dados do site
+├── hooks/       # estado do carrinho
+└── lib/         # regras do carrinho, pedido e CEP
+public/images/   # fotos dos produtos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Como rodar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pré-requisitos: Node.js e npm.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+A loja fica disponível em `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+Outros comandos:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build  # build de produção
+npm run start  # sobe o build de produção
+npm run lint   # verificação com ESLint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Autor
 
-## Deploy on Vercel
+Desenvolvimento da landing page/loja por [Jayme Santos](https://github.com/jaime2003santos25-hash).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Aprendizados
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js na prática num projeto real: organização de catálogo e carrinho com estado, componentes reutilizáveis, cuidado com layout e imagens em página comercial e fechamento de pedido pelo WhatsApp.
+
+## Próximos passos
+
+- Revisar e aplicar melhorias na landing page
+- Adicionar screenshot da loja neste README
+- Publicar a versão final e linkar aqui
+
+## Licença
+
+Projeto de loja real. Todos os direitos reservados.
