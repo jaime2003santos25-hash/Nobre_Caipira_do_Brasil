@@ -1,56 +1,88 @@
 import Image from "next/image";
 
-import type { Product } from "@/data/products";
+import {
+  formatPrice,
+  isAvailable,
+  type Product,
+} from "@/data/products";
 
 type ProductCardProps = {
   product: Product;
-  index: number;
   onAdd: (id: Product["id"]) => void;
 };
 
-export function ProductCard({ product, index, onAdd }: ProductCardProps) {
-  const displayNumber = String(index + 1).padStart(2, "0");
+export function ProductCard({ product, onAdd }: ProductCardProps) {
+  const available = isAvailable(product);
+  const stockLabel =
+    product.stock === 0
+      ? "Indisponível no momento"
+      : product.stock === null
+        ? "Em estoque"
+        : `Em estoque: ${product.stock}`;
 
   return (
     <article className="product-card">
       <div className="product-image-wrap">
-        <span className="product-number" aria-hidden="true">
-          {displayNumber}
-        </span>
-
-        <div className="product-image">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            sizes="(max-width: 700px) 50vw, (max-width: 1000px) 33vw, 30vw"
-          />
-        </div>
+        {product.image ? (
+          <div className="product-image">
+            <Image
+              src={product.image}
+              alt={product.imageAlt}
+              fill
+              sizes="(max-width: 700px) 50vw, (max-width: 1000px) 33vw, 30vw"
+            />
+          </div>
+        ) : (
+          <div className="product-image product-placeholder" aria-hidden="true">
+            <span>{product.brand}</span>
+          </div>
+        )}
 
         <button
           className="quick-add"
           onClick={() => onAdd(product.id)}
-          aria-label={`Adicionar ${product.name} ao carrinho`}
+          disabled={!available}
+          aria-label={
+            available
+              ? `Adicionar ${product.name} ao carrinho`
+              : `${product.name} indisponível`
+          }
         >
           +
         </button>
       </div>
 
       <div className="product-info">
-        <span className="product-category">{product.category}</span>
+        <span className="product-category">
+          {product.category} · {product.brand}
+        </span>
 
         <h3>{product.name}</h3>
-        <p>{product.description}</p>
+        <p>
+          {product.weight ? `${product.weight} · ` : ""}
+          {stockLabel}
+        </p>
 
         <div className="product-bottom">
-          <span className="price">Consulte o preço</span>
+          <span className="price">{formatPrice(product.price)}</span>
 
           <button
             className="add-link"
             onClick={() => onAdd(product.id)}
-            aria-label={`Adicionar ${product.name} ao carrinho`}
+            disabled={!available}
+            aria-label={
+              available
+                ? `Adicionar ${product.name} ao carrinho`
+                : `${product.name} indisponível`
+            }
           >
-            Adicionar <span aria-hidden="true">+</span>
+            {available ? (
+              <>
+                Adicionar <span aria-hidden="true">+</span>
+              </>
+            ) : (
+              "Indisponível"
+            )}
           </button>
         </div>
       </div>
