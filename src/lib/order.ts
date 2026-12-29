@@ -1,6 +1,6 @@
-import { products } from "@/data/products";
+import { formatPrice, products } from "@/data/products";
 import { whatsappNumber } from "@/data/site";
-import type { CartItem } from "@/lib/cart";
+import { cartSubtotal, type CartItem } from "@/lib/cart";
 
 export type CheckoutDetails = {
   customerName: string;
@@ -16,7 +16,13 @@ export function buildCheckoutMessage(
   const items = cart
     .map((item) => {
       const product = products.find((entry) => entry.id === item.id);
-      return `${item.quantity}x ${product?.name ?? "Produto"}`;
+
+      if (!product) {
+        return `${item.quantity}x Produto`;
+      }
+
+      const weight = product.weight ? ` (${product.weight})` : "";
+      return `${item.quantity}x ${product.name}${weight} - ${product.brand} — ${formatPrice(product.price)} cada = ${formatPrice(product.price * item.quantity)}`;
     })
     .join("\n");
 
@@ -26,12 +32,14 @@ export function buildCheckoutMessage(
     "PRODUTOS:",
     items,
     "",
+    `Total dos produtos: ${formatPrice(cartSubtotal(cart))}`,
+    "",
     `Nome: ${details.customerName}`,
     `CEP: ${details.cep}`,
     `Endereço: ${details.address || "A confirmar"}`,
     `Número da residência: ${details.houseNumber}`,
     "",
-    "Por favor, me informe os preços, a disponibilidade e o valor da entrega.",
+    "Por favor, confirme a disponibilidade dos itens e me informe como seguimos com o pedido.",
   ].join("\n");
 }
 

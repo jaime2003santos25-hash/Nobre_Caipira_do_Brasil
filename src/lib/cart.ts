@@ -1,17 +1,30 @@
-import type { Product } from "@/data/products";
+import { isAvailable, products, type Product } from "@/data/products";
 
 export type CartItem = {
   id: Product["id"];
   quantity: number;
 };
 
+function maxQuantity(product: Product): number {
+  return product.stock === null ? 99 : product.stock;
+}
+
 export function addItem(cart: CartItem[], id: Product["id"]): CartItem[] {
+  const product = products.find((entry) => entry.id === id);
+
+  if (!product || !isAvailable(product)) {
+    return cart;
+  }
+
   const existing = cart.find((item) => item.id === id);
 
   if (existing) {
     return cart.map((item) =>
       item.id === id
-        ? { ...item, quantity: item.quantity + 1 }
+        ? {
+            ...item,
+            quantity: Math.min(item.quantity + 1, maxQuantity(product)),
+          }
         : item,
     );
   }
@@ -24,10 +37,16 @@ export function changeItemQuantity(
   id: Product["id"],
   amount: number,
 ): CartItem[] {
+  const product = products.find((entry) => entry.id === id);
+  const limit = product ? maxQuantity(product) : 99;
+
   return cart
     .map((item) =>
       item.id === id
-        ? { ...item, quantity: item.quantity + amount }
+        ? {
+            ...item,
+            quantity: Math.min(item.quantity + amount, limit),
+          }
         : item,
     )
     .filter((item) => item.quantity > 0);
@@ -42,4 +61,11 @@ export function removeItem(
 
 export function countItems(cart: CartItem[]): number {
   return cart.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function cartSubtotal(cart: CartItem[]): number {
+  return cart.reduce((total, item) => {
+    const product = products.find((entry) => entry.id === item.id);
+    return product ? total + product.price * item.quantity : total;
+  }, 0);
 }

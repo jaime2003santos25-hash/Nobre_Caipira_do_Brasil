@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-import { products } from "@/data/products";
+import { formatPrice, products } from "@/data/products";
 import type { Product } from "@/data/products";
-import type { CartItem } from "@/lib/cart";
+import { cartSubtotal, type CartItem } from "@/lib/cart";
 import { lookupCep } from "@/lib/cep";
 import {
   buildCheckoutMessage,
@@ -63,6 +63,7 @@ export function CartDrawer({
     (total, item) => total + item.quantity,
     0,
   );
+  const subtotal = cartSubtotal(items);
 
   const cartLines = items.flatMap((item) => {
     const product = products.find((entry) => entry.id === item.id);
@@ -155,18 +156,28 @@ export function CartDrawer({
               {cartLines.map(({ item, product }) => (
                 <div className="cart-item" key={item.id}>
                   <div className="cart-thumb">
-                    <Image
-                      src={product.image}
-                      alt={product.imageAlt}
-                      fill
-                      sizes="76px"
-                    />
+                    {product.image ? (
+                      <Image
+                        src={product.image}
+                        alt={product.imageAlt}
+                        fill
+                        sizes="76px"
+                      />
+                    ) : (
+                      <span className="cart-thumb-placeholder" aria-hidden="true">
+                        {product.brand}
+                      </span>
+                    )}
                   </div>
 
                   <div className="cart-item-info">
-                    <h3>{product.name}</h3>
+                    <h3>
+                      {product.name}
+                      {product.weight ? ` (${product.weight})` : ""}
+                    </h3>
                     <span className="cart-item-price">
-                      Consulte o preço
+                      {formatPrice(product.price)} cada ·{" "}
+                      {formatPrice(product.price * item.quantity)}
                     </span>
 
                     <div className="quantity-control">
@@ -199,6 +210,11 @@ export function CartDrawer({
               ))}
             </div>
 
+            <div className="cart-summary">
+              <span>Total dos produtos</span>
+              <strong>{formatPrice(subtotal)}</strong>
+            </div>
+
             <div className="checkout-form">
               <h3>Onde você deseja receber?</h3>
 
@@ -219,7 +235,10 @@ export function CartDrawer({
                   <input
                     id="cep"
                     value={cep}
-                    onChange={(event) => setCep(event.target.value)}
+                    onChange={(event) => {
+                      setCep(event.target.value);
+                      setAddress("");
+                    }}
                     placeholder="00000-000"
                     inputMode="numeric"
                     autoComplete="postal-code"
@@ -257,8 +276,8 @@ export function CartDrawer({
               )}
 
               <p className="checkout-note">
-                Os preços e o valor da entrega serão confirmados pelo
-                WhatsApp antes de concluir o pedido.
+                O total acima é só dos produtos. A disponibilidade será
+                confirmada pelo WhatsApp antes de concluir o pedido.
               </p>
 
               <button
