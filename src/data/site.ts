@@ -1,15 +1,9 @@
 /**
- * Dados institucionais do site: imagens, navegação, benefícios, redes sociais e número de WhatsApp do revendedor.
+ * Dados institucionais do site: imagens, navegação, redes sociais e número de WhatsApp do revendedor.
  */
 export type NavItem = {
   label: string;
   href: string;
-};
-
-export type Benefit = {
-  icon: string;
-  title: string;
-  description: string;
 };
 
 export type SocialLink = {
@@ -42,29 +36,6 @@ export const navigation: NavItem[] = [
   { label: "Produtos", href: "#produtos" },
   { label: "Nossa história", href: "#historia" },
   { label: "Contato", href: "#contato" },
-];
-
-export const benefits: Benefit[] = [
-  {
-    icon: "✳",
-    title: "Seleção especial",
-    description: "Produtos escolhidos com carinho para você.",
-  },
-  {
-    icon: "♡",
-    title: "Preço visível",
-    description: "Você monta o pedido sabendo o total.",
-  },
-  {
-    icon: "❧",
-    title: "Sabores do Brasil",
-    description: "Castanhas, doces, óleos e artesanato.",
-  },
-  {
-    icon: "⌁",
-    title: "Compra pelo WhatsApp",
-    description: "Pedido confirmado com atendimento humano.",
-  },
 ];
 
 export const socialLinks: SocialLink[] = [

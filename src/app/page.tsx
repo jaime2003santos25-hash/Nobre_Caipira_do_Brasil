@@ -7,10 +7,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnnouncementBar } from "@/components/announcement-bar";
-import { Benefits } from "@/components/benefits";
 import { CartDrawer } from "@/components/cart-drawer";
 import { Hero } from "@/components/hero";
-import { HowItWorks } from "@/components/how-it-works";
 import { ProductsSection } from "@/components/products-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -50,8 +48,6 @@ export default function Home() {
       <AnnouncementBar />
       <SiteHeader cartCount={cart.count} onOpenCart={openCart} />
       <Hero />
-      <Benefits />
-      <HowItWorks />
       <ProductsSection onAdd={handleAdd} />
       <StorySection />
       <WhatsAppBanner />

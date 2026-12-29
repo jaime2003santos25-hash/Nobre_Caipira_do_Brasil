@@ -43,7 +43,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       <div className="product-image-wrap">
         {showImage ? (
           <div className="product-image">
-            {/* Carregamento direto: evita o otimizador quebrar fotos externas. */}
+            {/* Foto local do produto, servida pelo próprio site. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.image ?? undefined}

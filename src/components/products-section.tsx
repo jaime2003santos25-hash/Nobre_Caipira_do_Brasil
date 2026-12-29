@@ -92,12 +92,10 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
         <div>
           <span className="eyebrow">Nobre Caipira do Brasil</span>
           <h2>
-            Nosso <em>catálogo</em>
+            Conheça nosso <em>catálogo</em>
           </h2>
           <p>Escolha seus favoritos e monte seu pedido.</p>
         </div>
-
-        <span className="catalog-note">{products.length} produtos</span>
       </div>
 
       <div className="catalog-controls">
@@ -162,11 +160,6 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
             <span>Somente disponíveis</span>
           </label>
         </div>
-
-        <p className="catalog-count" role="status">
-          {filtered.length}{" "}
-          {filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}
-        </p>
       </div>
 
       {visible.length === 0 ? (
