@@ -1,7 +1,10 @@
+"use client";
+
 /**
- * Cartão de um produto no catálogo: foto, preço, peso, disponibilidade e botão de adicionar.
+ * Cartão de um produto no catálogo: foto com reserva elegante se a imagem falhar,
+ * preço, peso, disponibilidade e botão de adicionar.
  */
-import Image from "next/image";
+import { useState } from "react";
 
 import {
   formatPrice,
@@ -14,7 +17,18 @@ type ProductCardProps = {
   onAdd: (id: Product["id"]) => void;
 };
 
+function initials(name: string): string {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+}
+
 export function ProductCard({ product, onAdd }: ProductCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
   const available = isAvailable(product);
   const stockLabel =
     product.stock === 0
@@ -22,22 +36,27 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       : product.stock === null
         ? "Em estoque"
         : `Em estoque: ${product.stock}`;
+  const showImage = Boolean(product.image) && !imageFailed;
 
   return (
     <article className="product-card">
       <div className="product-image-wrap">
-        {product.image ? (
+        {showImage ? (
           <div className="product-image">
-            <Image
-              src={product.image}
+            {/* Carregamento direto: evita o otimizador quebrar fotos externas. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={product.image ?? undefined}
               alt={product.imageAlt}
-              fill
-              sizes="(max-width: 700px) 50vw, (max-width: 1000px) 33vw, 30vw"
+              loading="lazy"
+              onError={() => setImageFailed(true)}
             />
           </div>
         ) : (
           <div className="product-image product-placeholder" aria-hidden="true">
-            <span>{product.brand}</span>
+            <span className="product-placeholder-mark">{initials(product.name)}</span>
+            <span className="product-placeholder-name">{product.name}</span>
+            <span className="product-placeholder-brand">Nobre Caipira</span>
           </div>
         )}
 
@@ -62,9 +81,7 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
       </div>
 
       <div className="product-info">
-        <span className="product-category">
-          {product.category} · {product.brand}
-        </span>
+        <span className="product-category">{product.category}</span>
 
         <h3>{product.name}</h3>
         <p>
