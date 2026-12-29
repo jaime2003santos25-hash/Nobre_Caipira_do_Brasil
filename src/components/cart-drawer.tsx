@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { formatPrice, products } from "@/data/products";
 import type { Product } from "@/data/products";
 import { cartSubtotal, type CartItem } from "@/lib/cart";
-import { lookupCep } from "@/lib/cep";
+import { lookupCep, sanitizeCep } from "@/lib/cep";
 import {
   buildCheckoutMessage,
   buildWhatsAppUrl,
@@ -33,6 +33,10 @@ export function CartDrawer({
   const [address, setAddress] = useState("");
   const [loadingCep, setLoadingCep] = useState(false);
   const [message, setMessage] = useState("");
+  const [complement, setComplement] = useState("");
+  const [notes, setNotes] = useState("");
+  const drawerRef = useRef<HTMLElement>(null);
+  const previouslyFocused = useRef<Element | null>(null);
 
   useEffect(() => {
     if (!open) {
@@ -48,10 +52,38 @@ export function CartDrawer({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", handleKeyDown);
+    previouslyFocused.current = document.activeElement;
+    drawerRef.current
+      ?.querySelector<HTMLElement>("button, input, textarea")
+      ?.focus();
+
+    function trapTab(event: KeyboardEvent) {
+      if (event.key !== "Tab" || !drawerRef.current) return;
+      const focusable = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          "button:not(:disabled), input, textarea, a[href]",
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    document.addEventListener("keydown", trapTab);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", trapTab);
+      if (previouslyFocused.current instanceof HTMLElement) {
+        previouslyFocused.current.focus();
+      }
     };
   }, [open, onClose]);
 
@@ -87,9 +119,19 @@ export function CartDrawer({
       return;
     }
 
-    if (!customerName.trim() || !cep.trim() || !houseNumber.trim()) {
+    if (!customerName.trim() || !houseNumber.trim()) {
+      setMessage("Preencha seu nome e o número da residência para continuar.");
+      return;
+    }
+
+    if (sanitizeCep(cep).length !== 8) {
+      setMessage("Digite um CEP válido com 8 números para continuar.");
+      return;
+    }
+
+    if (!address) {
       setMessage(
-        "Preencha seu nome, CEP e número da residência para continuar.",
+        "Busque o CEP para localizar o endereço antes de continuar.",
       );
       return;
     }
@@ -99,6 +141,8 @@ export function CartDrawer({
       cep,
       address,
       houseNumber,
+      complement,
+      notes,
     });
 
     window.open(
@@ -111,6 +155,7 @@ export function CartDrawer({
   return (
     <div className="drawer-backdrop" onClick={onClose}>
       <aside
+        ref={drawerRef}
         className="cart-drawer"
         role="dialog"
         aria-modal="true"
@@ -188,7 +233,7 @@ export function CartDrawer({
                         −
                       </button>
 
-                      <span>{item.quantity}</span>
+                      <span aria-live="polite">{item.quantity}</span>
 
                       <button
                         onClick={() => onChangeQuantity(item.id, 1)}
@@ -216,7 +261,7 @@ export function CartDrawer({
             </div>
 
             <div className="checkout-form">
-              <h3>Onde você deseja receber?</h3>
+              <h3>Seus dados para o pedido</h3>
 
               <div className="checkout-field">
                 <label htmlFor="customer-name">Seu nome</label>
@@ -266,6 +311,28 @@ export function CartDrawer({
                   value={houseNumber}
                   onChange={(event) => setHouseNumber(event.target.value)}
                   placeholder="Número"
+                />
+              </div>
+
+              <div className="checkout-field">
+                <label htmlFor="complement">Complemento (opcional)</label>
+                <input
+                  id="complement"
+                  value={complement}
+                  onChange={(event) => setComplement(event.target.value)}
+                  placeholder="Apartamento, bloco ou referência"
+                  autoComplete="address-line2"
+                />
+              </div>
+
+              <div className="checkout-field">
+                <label htmlFor="order-notes">Observação (opcional)</label>
+                <textarea
+                  id="order-notes"
+                  value={notes}
+                  onChange={(event) => setNotes(event.target.value)}
+                  placeholder="Algo que devemos saber sobre o pedido?"
+                  rows={3}
                 />
               </div>
 

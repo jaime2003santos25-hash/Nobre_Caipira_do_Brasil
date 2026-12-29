@@ -38,6 +38,12 @@ export function ProductCard({ product, onAdd }: ProductCardProps) {
           </div>
         )}
 
+        {!available ? (
+          <span className="product-badge is-unavailable">Indisponível</span>
+        ) : product.stock !== null && product.stock <= 3 ? (
+          <span className="product-badge">Últimas unidades</span>
+        ) : null}
+
         <button
           className="quick-add"
           onClick={() => onAdd(product.id)}

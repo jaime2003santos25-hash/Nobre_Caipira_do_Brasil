@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   addItem,
@@ -9,10 +9,41 @@ import {
   removeItem,
   type CartItem,
 } from "@/lib/cart";
-import type { Product } from "@/data/products";
+import { isAvailable, products, type Product } from "@/data/products";
+
+const STORAGE_KEY = "nobre-caipira-carrinho-v1";
 
 export function useCart() {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as CartItem[];
+        const valid = parsed.filter((item) => {
+          const product = products.find((entry) => entry.id === item.id);
+          return (
+            product &&
+            isAvailable(product) &&
+            Number.isInteger(item.quantity) &&
+            item.quantity > 0
+          );
+        });
+        setItems(valid);
+      }
+    } catch {
+      window.localStorage.removeItem(STORAGE_KEY);
+    }
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (loaded) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+  }, [items, loaded]);
 
   const count = useMemo(() => countItems(items), [items]);
 

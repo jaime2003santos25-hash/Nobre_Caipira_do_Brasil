@@ -7,6 +7,8 @@ export type CheckoutDetails = {
   cep: string;
   address: string;
   houseNumber: string;
+  complement?: string;
+  notes?: string;
 };
 
 export function buildCheckoutMessage(
@@ -38,6 +40,12 @@ export function buildCheckoutMessage(
     `CEP: ${details.cep}`,
     `Endereço: ${details.address || "A confirmar"}`,
     `Número da residência: ${details.houseNumber}`,
+    ...(details.complement?.trim()
+      ? [`Complemento: ${details.complement.trim()}`]
+      : []),
+    ...(details.notes?.trim()
+      ? [`Observação: ${details.notes.trim()}`]
+      : []),
     "",
     "Por favor, confirme a disponibilidade dos itens e me informe como seguimos com o pedido.",
   ].join("\n");

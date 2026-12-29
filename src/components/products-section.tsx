@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import {
   catalogCollectedAt,
+  isAvailable,
   products,
   type Product,
 } from "@/data/products";
@@ -27,6 +28,8 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Todas");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [sort, setSort] = useState("relevancia");
 
   const categories = useMemo(
     () => [
@@ -41,18 +44,32 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
   const filtered = useMemo(() => {
     const term = normalize(query.trim());
 
-    return products.filter((product) => {
+    const result = products.filter((product) => {
       const matchesCategory =
         category === "Todas" || product.category === category;
+      const matchesAvailability = !onlyAvailable || isAvailable(product);
       const matchesQuery =
         term.length === 0 ||
         normalize(
           `${product.name} ${product.brand} ${product.category}`,
         ).includes(term);
 
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesAvailability && matchesQuery;
     });
-  }, [category, query]);
+
+    if (sort === "menor-preco") {
+      return [...result].sort((a, b) => a.price - b.price);
+    }
+    if (sort === "maior-preco") {
+      return [...result].sort((a, b) => b.price - a.price);
+    }
+    if (sort === "nome") {
+      return [...result].sort((a, b) =>
+        a.name.localeCompare(b.name, "pt-BR"),
+      );
+    }
+    return result;
+  }, [category, onlyAvailable, query, sort]);
 
   const visible = filtered.slice(0, visibleCount);
 
@@ -119,6 +136,36 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
           ))}
         </div>
 
+        <div className="catalog-tools">
+          <label className="catalog-sort">
+            <span>Ordenar por</span>
+            <select
+              value={sort}
+              onChange={(event) => {
+                setSort(event.target.value);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            >
+              <option value="relevancia">Relevância</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="nome">Nome (A–Z)</option>
+            </select>
+          </label>
+
+          <label className="catalog-available">
+            <input
+              type="checkbox"
+              checked={onlyAvailable}
+              onChange={(event) => {
+                setOnlyAvailable(event.target.checked);
+                setVisibleCount(PAGE_SIZE);
+              }}
+            />
+            <span>Somente disponíveis</span>
+          </label>
+        </div>
+
         <p className="catalog-count" role="status">
           {filtered.length}{" "}
           {filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}
@@ -126,9 +173,22 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
       </div>
 
       {visible.length === 0 ? (
-        <p className="catalog-empty">
-          Nenhum produto encontrado. Tente outra busca ou categoria.
-        </p>
+        <div className="catalog-empty">
+          <p>Nenhum produto encontrado. Tente outra busca ou categoria.</p>
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              setQuery("");
+              setCategory("Todas");
+              setOnlyAvailable(false);
+              setSort("relevancia");
+              setVisibleCount(PAGE_SIZE);
+            }}
+          >
+            Limpar busca e filtros
+          </button>
+        </div>
       ) : (
         <div className="product-grid" id="todos-produtos">
           {visible.map((product) => (
