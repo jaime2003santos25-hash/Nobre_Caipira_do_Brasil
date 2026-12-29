@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Hook do carrinho: guarda os itens, persiste no navegador e expõe adicionar, alterar quantidade e remover.
+ */
+
 import { useEffect, useMemo, useState } from "react";
 
 import {

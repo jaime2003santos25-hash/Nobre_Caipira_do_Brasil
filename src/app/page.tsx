@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Página inicial: monta as seções da loja e controla o estado do carrinho e do aviso de item adicionado.
+ */
+
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { AnnouncementBar } from "@/components/announcement-bar";

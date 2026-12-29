@@ -1,3 +1,6 @@
+/**
+ * Dados institucionais do site: imagens, navegação, benefícios, redes sociais e número de WhatsApp do revendedor.
+ */
 export type NavItem = {
   label: string;
   href: string;

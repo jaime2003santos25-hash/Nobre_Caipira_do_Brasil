@@ -1,3 +1,6 @@
+/**
+ * Regras puras do carrinho: adicionar, quantidade com limite de estoque, remover, contar e somar o total.
+ */
 import { isAvailable, products, type Product } from "@/data/products";
 
 export type CartItem = {

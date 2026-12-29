@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Seção do catálogo: busca, filtro por categoria, ordenação, disponibilidade e paginação 'mostrar mais'.
+ */
+
 import { useMemo, useState } from "react";
 
 import {

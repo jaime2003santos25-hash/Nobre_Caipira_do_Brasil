@@ -1,3 +1,6 @@
+/**
+ * Banner de contato que leva para a conversa no WhatsApp do revendedor.
+ */
 import Image from "next/image";
 
 import {

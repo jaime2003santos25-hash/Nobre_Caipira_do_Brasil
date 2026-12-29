@@ -1,3 +1,6 @@
+/**
+ * Monta a mensagem do pedido e o link do WhatsApp com itens, preços, total e dados do cliente.
+ */
 import { formatPrice, products } from "@/data/products";
 import { whatsappNumber } from "@/data/site";
 import { cartSubtotal, type CartItem } from "@/lib/cart";

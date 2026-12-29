@@ -1,6 +1,4 @@
-// Catálogo coletado da Central do Cerrado em 28/12/2026.
-// Fonte: https://www.centraldocerrado.org.br/buscadeprodutos e páginas de produto.
-// Preços/estoque são uma fotografia da coleta; confirme antes de divulgar.
+// Catálogo com os 65 produtos coletados da Central do Cerrado em 28/12/2026. Para atualizar, altere price/stock/weight de cada item e a data em catalogCollectedAt; card, carrinho e mensagem do WhatsApp usam esses valores automaticamente.
 // stock: número = quantidade exibida; null = em estoque sem quantidade exibida; 0 = indisponível.
 export type Product = {
   id: number;

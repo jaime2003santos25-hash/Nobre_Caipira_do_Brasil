@@ -1,3 +1,6 @@
+/**
+ * Consulta de CEP na API ViaCEP: limpa o valor, valida 8 dígitos e monta o endereço encontrado.
+ */
 export type CepLookupResult = {
   ok: boolean;
   address: string;

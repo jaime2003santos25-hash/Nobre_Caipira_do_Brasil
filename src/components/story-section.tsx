@@ -1,3 +1,6 @@
+/**
+ * Seção 'Nossa história': texto institucional e foto sobre as origens dos produtos.
+ */
 import Image from "next/image";
 
 import { siteImages } from "@/data/site";

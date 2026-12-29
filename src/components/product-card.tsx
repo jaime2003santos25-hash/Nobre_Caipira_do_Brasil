@@ -1,3 +1,6 @@
+/**
+ * Cartão de um produto no catálogo: foto, preço, peso, disponibilidade e botão de adicionar.
+ */
 import Image from "next/image";
 
 import {

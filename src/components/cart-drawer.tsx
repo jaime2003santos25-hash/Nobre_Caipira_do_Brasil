@@ -1,5 +1,9 @@
 "use client";
 
+/**
+ * Gaveta do carrinho: itens, quantidades, dados do cliente, busca de CEP e envio do pedido pelo WhatsApp.
+ */
+
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 

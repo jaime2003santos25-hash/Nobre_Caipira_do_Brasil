@@ -1,3 +1,6 @@
+/**
+ * Logotipo textual da Nobre Caipira, usado no cabeçalho e no rodapé.
+ */
 type BrandProps = {
   className?: string;
 };

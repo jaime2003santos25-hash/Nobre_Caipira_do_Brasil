@@ -1,3 +1,6 @@
+/**
+ * Cabeçalho fixo com marca, navegação principal e botão do carrinho com contador.
+ */
 import { navigation } from "@/data/site";
 
 import { Brand } from "@/components/brand";

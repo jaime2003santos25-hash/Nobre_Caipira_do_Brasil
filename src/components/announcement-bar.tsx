@@ -1,3 +1,6 @@
+/**
+ * Faixa superior fina com a mensagem principal do catálogo.
+ */
 export function AnnouncementBar() {
   return (
     <div className="announcement">

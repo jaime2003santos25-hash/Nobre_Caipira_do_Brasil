@@ -1,3 +1,6 @@
+/**
+ * Seção de benefícios/valores exibida logo abaixo do hero.
+ */
 import { benefits } from "@/data/site";
 
 export function Benefits() {

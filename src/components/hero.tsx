@@ -1,3 +1,6 @@
+/**
+ * Primeira dobra da página: título, proposta do catálogo, chamadas para ação e foto principal.
+ */
 import Image from "next/image";
 
 import { siteImages } from "@/data/site";

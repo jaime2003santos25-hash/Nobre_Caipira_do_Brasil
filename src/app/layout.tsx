@@ -1,4 +1,6 @@
-
+/**
+ * Layout raiz: define idioma, metadados de SEO/compartilhamento e envolve todas as páginas.
+ */
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 

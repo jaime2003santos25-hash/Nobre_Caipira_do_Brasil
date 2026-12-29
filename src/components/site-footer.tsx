@@ -1,3 +1,6 @@
+/**
+ * Rodapé com marca, navegação e canais de contato.
+ */
 import {
   generalWhatsAppMessage,
   navigation,
