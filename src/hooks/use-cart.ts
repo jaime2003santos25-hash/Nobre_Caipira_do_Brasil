@@ -35,12 +35,17 @@ export function useCart() {
             item.quantity > 0
           );
         });
-        setItems(valid);
+        const frame = window.requestAnimationFrame(() => {
+          setItems(valid);
+          setLoaded(true);
+        });
+        return () => window.cancelAnimationFrame(frame);
       }
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
     }
-    setLoaded(true);
+    const frame = window.requestAnimationFrame(() => setLoaded(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
