@@ -1,10 +1,6 @@
 /**
  * Seção 'Como funciona': explica em três passos como montar o pedido e confirmar pelo WhatsApp.
  */
-/**
- * Seção "Como funciona": explica em três passos como montar o pedido
- * e finalizar pelo WhatsApp, sem prometer entrega ou pagamento.
- */
 export function HowItWorks() {
   const steps = [
     {
