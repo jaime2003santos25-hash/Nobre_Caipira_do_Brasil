@@ -1,5 +1,5 @@
 /**
- * Configuração do Next.js: imagens externas da Central do Cerrado e integração do Tailwind via Turbopack.
+ * Configuração do Next.js: imagens externas dos produtos e integração do Tailwind via Turbopack.
  */
 import type { NextConfig } from "next";
 

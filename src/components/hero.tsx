@@ -17,8 +17,7 @@ export function Hero() {
         </h1>
 
         <p>
-          Castanhas, doces, geleias, óleos e artesanato de cooperativas
-          brasileiras, com preço e disponibilidade para montar seu pedido.
+          Castanhas, doces, geleias, óleos e artesanato selecionados, com preço e disponibilidade para montar seu pedido.
         </p>
 
         <div className="hero-actions">
@@ -35,7 +34,7 @@ export function Hero() {
           <span className="note-icon" aria-hidden="true">
             ✳
           </span>
-          <span>65 produtos selecionados · pedido pelo WhatsApp</span>
+          <span>Seleção especial · pedido pelo WhatsApp</span>
         </div>
       </div>
 

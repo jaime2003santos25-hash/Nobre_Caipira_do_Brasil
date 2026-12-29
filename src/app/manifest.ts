@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Nobre Caipira do Brasil",
     short_name: "Nobre Caipira",
     description:
-      "Produtos de cooperativas brasileiras com preço e disponibilidade.",
+      "Produtos selecionados com preço e disponibilidade.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f4ec",

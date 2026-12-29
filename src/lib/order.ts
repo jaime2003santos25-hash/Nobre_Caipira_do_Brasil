@@ -27,7 +27,7 @@ export function buildCheckoutMessage(
       }
 
       const weight = product.weight ? ` (${product.weight})` : "";
-      return `${item.quantity}x ${product.name}${weight} - ${product.brand} — ${formatPrice(product.price)} cada = ${formatPrice(product.price * item.quantity)}`;
+      return `${item.quantity}x ${product.name}${weight} — ${formatPrice(product.price)} cada = ${formatPrice(product.price * item.quantity)}`;
     })
     .join("\n");
 

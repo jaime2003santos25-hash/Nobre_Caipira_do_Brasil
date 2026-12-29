@@ -1,12 +1,12 @@
 /**
- * Faixa superior fina com a mensagem principal do catálogo.
+ * Faixa superior fina com uma mensagem curta da loja.
  */
 export function AnnouncementBar() {
   return (
     <div className="announcement">
-      <span>Catálogo de cooperativas brasileiras</span>
+      <span>Sabores selecionados para você</span>
       <span className="announcement-detail">
-        Preços e disponibilidade na página
+        Preço e disponibilidade no catálogo
       </span>
     </div>
   );

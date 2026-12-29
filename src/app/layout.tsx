@@ -5,23 +5,22 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nobre Caipira do Brasil | Sabores do Cerrado e do Brasil",
+  title: "Nobre Caipira do Brasil | Sabores do Brasil",
   description:
-    "Catálogo com castanhas, doces, geleias, óleos e artesanato de cooperativas brasileiras. Veja preços e disponibilidade e monte seu pedido pelo WhatsApp.",
+    "Castanhas, doces, geleias, óleos e artesanato selecionados. Veja preços e disponibilidade e monte seu pedido pelo WhatsApp.",
   applicationName: "Nobre Caipira do Brasil",
   keywords: [
-    "produtos do cerrado",
+    "produtos artesanais",
     "castanha de baru",
     "amêndoa de licuri",
     "doces artesanais",
-    "cooperativas brasileiras",
     "Nobre Caipira do Brasil",
   ],
   robots: { index: true, follow: true },
   openGraph: {
-    title: "Nobre Caipira do Brasil | Sabores do Cerrado e do Brasil",
+    title: "Nobre Caipira do Brasil | Sabores do Brasil",
     description:
-      "Produtos de cooperativas brasileiras com preço e disponibilidade. Monte seu pedido pelo WhatsApp.",
+      "Produtos selecionados com preço e disponibilidade. Monte seu pedido pelo WhatsApp.",
     siteName: "Nobre Caipira do Brasil",
     locale: "pt_BR",
     type: "website",
@@ -34,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nobre Caipira do Brasil | Sabores do Cerrado e do Brasil",
+    title: "Nobre Caipira do Brasil | Sabores do Brasil",
     description:
-      "Produtos de cooperativas brasileiras com preço e disponibilidade. Monte seu pedido pelo WhatsApp.",
+      "Produtos selecionados com preço e disponibilidade. Monte seu pedido pelo WhatsApp.",
     images: ["/images/nobre-caipira-marca.jpg"],
   },
 };

@@ -7,7 +7,6 @@
 import { useMemo, useState } from "react";
 
 import {
-  catalogCollectedAt,
   isAvailable,
   products,
   type Product,
@@ -55,7 +54,7 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
       const matchesQuery =
         term.length === 0 ||
         normalize(
-          `${product.name} ${product.brand} ${product.category}`,
+          `${product.name} ${product.category}`,
         ).includes(term);
 
       return matchesCategory && matchesAvailability && matchesQuery;
@@ -91,30 +90,24 @@ export function ProductsSection({ onAdd }: ProductsSectionProps) {
     <section className="products-section" id="produtos">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">Catálogo Central do Cerrado</span>
+          <span className="eyebrow">Nobre Caipira do Brasil</span>
           <h2>
-            Sabores para <em>descobrir</em>
+            Nosso <em>catálogo</em>
           </h2>
-          <p>
-            Produtos de cooperativas e comunidades dos biomas brasileiros,
-            com preço e disponibilidade para você montar seu pedido.
-          </p>
+          <p>Escolha seus favoritos e monte seu pedido.</p>
         </div>
 
-        <span className="catalog-note">
-          {products.length} produtos · preços coletados em{" "}
-          {catalogCollectedAt}
-        </span>
+        <span className="catalog-note">{products.length} produtos</span>
       </div>
 
       <div className="catalog-controls">
         <label className="catalog-search">
-          <span>Buscar produto ou cooperativa</span>
+          <span>Buscar produto</span>
           <input
             type="search"
             value={query}
             onChange={(event) => updateQuery(event.target.value)}
-            placeholder="Ex.: baru, geleia, COOPERCUC"
+            placeholder="Ex.: baru, geleia, rapadura"
           />
         </label>
 

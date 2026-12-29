@@ -47,8 +47,8 @@ export const navigation: NavItem[] = [
 export const benefits: Benefit[] = [
   {
     icon: "✳",
-    title: "Cooperativas brasileiras",
-    description: "Produtos de comunidades e cooperativas.",
+    title: "Seleção especial",
+    description: "Produtos escolhidos com carinho para você.",
   },
   {
     icon: "♡",
@@ -57,7 +57,7 @@ export const benefits: Benefit[] = [
   },
   {
     icon: "❧",
-    title: "Sabores do cerrado",
+    title: "Sabores do Brasil",
     description: "Castanhas, doces, óleos e artesanato.",
   },
   {
