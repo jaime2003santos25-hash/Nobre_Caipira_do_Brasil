@@ -24,7 +24,7 @@ export function WhatsAppBanner() {
         <h2>Seu próximo sabor favorito está aqui.</h2>
 
         <p>
-          Fale com a gente e consulte produtos, preços e disponibilidade.
+          Monte seu pedido no catálogo ou fale com a gente para tirar dúvidas.
         </p>
       </div>
 

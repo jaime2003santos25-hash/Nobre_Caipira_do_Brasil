@@ -14,13 +14,13 @@ export function Hero() {
         </h1>
 
         <p>
-          Descubra produtos que carregam a tradição, a simplicidade e a
-          riqueza dos sabores brasileiros.
+          Castanhas, doces, geleias, óleos e artesanato de cooperativas
+          brasileiras, com preço e disponibilidade para montar seu pedido.
         </p>
 
         <div className="hero-actions">
           <a className="primary-button" href="#produtos">
-            Conheça nossos produtos <span aria-hidden="true">↗</span>
+            Ver o catálogo <span aria-hidden="true">↗</span>
           </a>
 
           <a className="text-link" href="#historia">
@@ -32,7 +32,7 @@ export function Hero() {
           <span className="note-icon" aria-hidden="true">
             ✳
           </span>
-          <span>Tradição que aproxima. Sabor que permanece.</span>
+          <span>65 produtos selecionados · pedido pelo WhatsApp</span>
         </div>
       </div>
 

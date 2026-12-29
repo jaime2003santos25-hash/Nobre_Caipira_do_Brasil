@@ -51,7 +51,7 @@ export function SiteFooter() {
 
       <div className="footer-bottom">
         <span>© 2026 Nobre Caipira do Brasil</span>
-        <span>Tradição em cada detalhe.</span>
+        <span>Disponibilidade confirmada no atendimento.</span>
       </div>
     </footer>
   );

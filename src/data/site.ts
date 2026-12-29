@@ -44,23 +44,23 @@ export const navigation: NavItem[] = [
 export const benefits: Benefit[] = [
   {
     icon: "✳",
-    title: "Origem brasileira",
-    description: "Valorizamos nossas raízes.",
+    title: "Cooperativas brasileiras",
+    description: "Produtos de comunidades e cooperativas.",
   },
   {
     icon: "♡",
-    title: "Feito com carinho",
-    description: "Cuidado em cada escolha.",
+    title: "Preço visível",
+    description: "Você monta o pedido sabendo o total.",
   },
   {
     icon: "❧",
-    title: "Sabores autênticos",
-    description: "Tradição que dá gosto.",
+    title: "Sabores do cerrado",
+    description: "Castanhas, doces, óleos e artesanato.",
   },
   {
     icon: "⌁",
     title: "Compra pelo WhatsApp",
-    description: "Atendimento próximo e fácil.",
+    description: "Pedido confirmado com atendimento humano.",
   },
 ];
 
@@ -68,10 +68,6 @@ export const socialLinks: SocialLink[] = [
   {
     label: "Instagram",
     href: "https://www.instagram.com/nobrecaipiradobrasil/",
-  },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/",
   },
 ];
 
