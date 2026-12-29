@@ -5,7 +5,6 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 
 import { formatPrice, products } from "@/data/products";
 import type { Product } from "@/data/products";
@@ -206,15 +205,12 @@ export function CartDrawer({
                 <div className="cart-item" key={item.id}>
                   <div className="cart-thumb">
                     {product.image ? (
-                      <Image
-                        src={product.image}
-                        alt={product.imageAlt}
-                        fill
-                        sizes="76px"
-                      />
+                      // Carregamento direto, sem otimizador, para a foto não quebrar.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={product.image} alt={product.imageAlt} loading="lazy" />
                     ) : (
                       <span className="cart-thumb-placeholder" aria-hidden="true">
-                        {product.brand}
+                        {product.name.slice(0, 1)}
                       </span>
                     )}
                   </div>
