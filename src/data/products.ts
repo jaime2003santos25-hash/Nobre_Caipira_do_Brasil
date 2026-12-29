@@ -861,5 +861,18 @@ export const products: Product[] = [
     "image": null,
     "imageAlt": "Geleia de Maracujá da Caatinga 240g - COOPERCUC",
     "sourceUrl": "https://www.centraldocerrado.org.br/product-page/geleia-de-maracuja-da-caatinga-240g-coopercuc-250"
+  },
+  {
+    "id": 65,
+    "slug": "kit-flocao-de-milho-nao-transgenico-500g-3un-copirece",
+    "name": "KIT - Flocão de Milho Não Transgênico 500g (3un)",
+    "brand": "COPIRECÊ",
+    "category": "Kits",
+    "price": 19.5,
+    "weight": "500g",
+    "stock": null,
+    "image": null,
+    "imageAlt": "KIT - Flocão de Milho Não Transgênico 500g (3un) - COPIRECÊ",
+    "sourceUrl": "https://www.centraldocerrado.org.br/product-page/kit-flocao-de-milho-nao-transgenico-500g-3un-copirece-kit03"
   }
 ];
